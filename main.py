@@ -17,6 +17,10 @@ async def root():
     json_data = jsonable_encoder(data)
     return JSONResponse(content=json_data)
 
+@app.get("/user/me")
+async def read_user_me():
+    return {"message":"you're gae"}
+
 @app.get("/auth")
 async def auth():
     return {"message":"authenticaion"}

@@ -21,14 +21,6 @@ async def root():
 async def read_user_me():
     return {"message":"you're gae"}
 
-@app.get("/auth")
-async def auth():
-    return {"message":"authenticaion"}
-
-@app.get("/data/{$item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q":q}
-
-@app.put("/item/{item_id}")
-async def read_item(item_id:int, item: Item):
-    return {"item_name":item.name, "item_id":item_id, "item price:":item.price}
+@auth.get("/user/{user_id}")
+async def get_user_id(user_id: str):
+    return {"message":"userid is ${user_id}"}

@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 
 app = FastAPI()
 data = {}
@@ -11,7 +13,9 @@ class Item(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message":"zasohshaya sperma"}
+    data = {"message":"zasohshaya sperma"}
+    json_data = jsonable_encoder(data)
+    return JSONResponse(content=json_data)
 
 @app.get("/auth")
 async def auth():

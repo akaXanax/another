@@ -1,11 +1,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, EmailStr
-from fastapi.responses import JSONResponse
-from fastapi.encoders import jsonable_encoder
 from enum import StrEnum
 
 app = FastAPI()
-
 
 class Item(BaseModel):
     name: str
@@ -20,15 +17,13 @@ class UserIn(BaseModel):
 
 @app.get("/")
 async def root():
-    data = {"message":"zasohshaya sperma"}
-    json_data = jsonable_encoder(data)
-    return JSONResponse(content=json_data)
+    return {"m":"main root, try to go /user"}
 
 @app.get("/user")
 async def read_user_me():
     return {"message":"you're gae"}
 
-@app.post("/user/create")
-async def create_user(user: UserIn) -> UserIn:
-    print(user)
+@app.put("/user/create")
+async def create_user(user: UserIn, isAuthorized: bool | None = None):
+    print(user.model_dump())
     return {"message":"User has been created successfully!"}
